@@ -24,6 +24,8 @@ npx skills add heavy-mt/anslop-skill --skill anslop
 
 ### Установка вручную и совместимость
 
+Для Cherry Studio воспользуйтесь [импортом из GitHub](#cherry-studio). Для остальных харнессов подойдёт установка из архива.
+
 1. [Скачайте ZIP](https://github.com/heavy-mt/anslop-skill/archive/refs/heads/main.zip) и распакуйте его.
 2. Откройте каталог `skills` и скопируйте папку [`anslop`](skills/anslop) целиком в один из каталогов ниже. Если каталога нет, создайте его.
 3. Проверьте путь к `SKILL.md` и начните новый сеанс. Например, для Codex в проекте файл должен лежать в `.agents/skills/anslop/SKILL.md`.
@@ -34,13 +36,25 @@ npx skills add heavy-mt/anslop-skill --skill anslop
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | Введите `/anslop` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/` | `~/.config/opencode/skills/` | Попросите агента загрузить навык `anslop` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/` | `~/.gemini/skills/` | Проверьте список через `/skills list` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/` | `~/.gemini/config/skills/` | В App и CLI введите `/anslop`. В IDE проверьте список в `Customizations` |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) | `.dsh/skills/` | `~/.dsh/skills/` | Попросите агента загрузить навык `anslop` |
+| [Cherry Studio](https://cherryai.com/docs/en/advanced-basic/extensions/skills/) | Выбор для каждого агента | `Settings → Skills` | [Импортируйте навык и включите его для агента](#cherry-studio) |
 | [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/` | `~/.cursor/skills/` | Найдите `anslop` в меню `/` |
 | [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.github/skills/` | `~/.copilot/skills/` | Попросите применить навык `anslop` |
 | [Copilot в VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `.github/skills/` | `~/.copilot/skills/` | Выберите `/anslop` в чате |
 
 `~` обозначает домашнюю папку пользователя. В Windows её можно открыть, введя `%USERPROFILE%` в адресную строку Проводника.
 
-Codex, OpenCode и Gemini CLI могут использовать одну копию из `.agents/skills/` или `~/.agents/skills/`. Для версии 2.3 обнаружение навыка проверено в Codex на Windows. Для остальных харнессов пути и способы вызова приведены по документации.
+Codex, OpenCode, Gemini CLI, Google Antigravity и DeepSeek Harness могут использовать одну копию в `.agents/skills/anslop/` в корне проекта. На уровне пользователя общую папку `~/.agents/skills/anslop/` читают Codex, OpenCode, Gemini CLI, DeepSeek Harness и Antigravity App и CLI. Чтобы навык был доступен ещё и в Antigravity IDE, установите его в `~/.gemini/config/skills/anslop/`.
+
+Для версии 2.3 обнаружение навыка проверено в Codex на Windows. Для остальных харнессов пути и способы вызова приведены по документации.
+
+### Cherry Studio
+
+1. Откройте `Settings → Skills → Add Skill → Online search` и выберите `GitHub`.
+2. Вставьте [ссылку на SKILL.md](https://github.com/heavy-mt/anslop-skill/blob/main/skills/anslop/SKILL.md) и установите `anslop`. Если вы уже скачали и распаковали архив, выберите `Local import` и укажите папку `skills/anslop`.
+3. Включите `anslop` в `Settings → Skills`. Затем откройте `Work`, в меню нужного агента выберите `Edit → Skills` и включите навык для него.
+4. В следующем сообщении попросите агента применить `anslop` к вашему тексту.
 
 ## Как пользоваться
 
